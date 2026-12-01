@@ -13,8 +13,13 @@
                         <b>{{ display_config.title }}</b>: {% firstof account.extra_data.display_name account.uid %}
                     </span>
                     <form method="post" class="ms-auto"
-                          action="{% url 'social-auth:disconnect_individual' account.provider account.id %}?next={% url 'account:home' %}">
+                          action="{% url 'social-auth:disconnect_individual' account.provider account.id %}">
                         {% csrf_token %}
+                        {% if next %}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        {% else %}
+                            <input type="hidden" name="next" value="{% url 'account:home' %}">
+                        {% endif %}
                         <button class="btn btn-outline-danger" type="submit"
                                 title="{% translate 'Remove authentication method' %}">
                             <i class="fa-solid fa-trash"></i>
