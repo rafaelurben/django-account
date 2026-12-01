@@ -17,8 +17,6 @@
                         {% csrf_token %}
                         {% if next %}
                             <input type="hidden" name="next" value="{{ next }}">
-                        {% else %}
-                            <input type="hidden" name="next" value="{% url 'account:home' %}">
                         {% endif %}
                         <button class="btn btn-outline-danger" type="submit"
                                 title="{% translate 'Remove authentication method' %}">

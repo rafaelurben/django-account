@@ -6,6 +6,7 @@
 
 {% block content %}
     {% url 'account:home' as homeurl %}
+    {% url 'account:oauth-management' as oauthurl %}
 
     <h2>{% translate 'Manage OAuth providers' %}</h2>
     <p>{% translate 'You can manage your registered OAuth providers here.' %}</p>
@@ -19,11 +20,11 @@
 
     <p>{% translate 'You have registered the following OAuth providers:' %}</p>
 
-    {% include "account/snippets/social_manage.html" with next=homeurl %}
+    {% include "account/snippets/social_manage.html" with next=oauthurl %}
 
     <p>{% translate 'You can add additional OAuth providers here:' %}</p>
 
-    {% include "account/snippets/social_login.html" with next=homeurl %}
+    {% include "account/snippets/social_login.html" with next=oauthurl %}
 {% endblock %}
 
 {% block help %}
