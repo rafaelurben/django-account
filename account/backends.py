@@ -72,4 +72,7 @@ class GithubOAuth2(github.GithubOAuth2):
 
 
 class MicrosoftOAuth2(azuread.AzureADOAuth2):
-    """Default options already work well, no need to override"""
+    def extra_data(self, user, uid, response, details=None, *args, **kwargs):
+        data = super().extra_data(user, uid, response, details, *args, **kwargs)
+        data["display_name"] = response.get("email")
+        return data
