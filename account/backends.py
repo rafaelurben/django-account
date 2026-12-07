@@ -74,5 +74,11 @@ class GithubOAuth2(github.GithubOAuth2):
 class MicrosoftOAuth2(azuread.AzureADOAuth2):
     def extra_data(self, user, uid, response, details=None, *args, **kwargs):
         data = super().extra_data(user, uid, response, details, *args, **kwargs)
-        data["display_name"] = response.get("email")
+        data["display_name"] = (
+            response.get("email")
+            or response.get("upn")
+            or response.get("preferred_username")
+            or response.get("unique_name")
+            or f"{response.get('given_name')} {response.get('family_name')}"
+        )
         return data
