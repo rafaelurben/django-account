@@ -163,3 +163,13 @@ SOCIAL_AUTH_DISCORD_SCOPE = ["identify", "email"]
 SOCIAL_AUTH_AZUREAD_KEY = os.getenv("OAUTH_MICROSOFT_KEY")
 SOCIAL_AUTH_AZUREAD_SECRET = os.getenv("OAUTH_MICROSOFT_SECRET")
 ```
+
+## Provider-specific notes
+
+### Microsoft OAuth2
+
+If you want the user email shown as the display name:
+
+  1. In Microsoft Entra admin center, open App registrations → your app → Token configuration.
+  2. Click Add optional claim → select ID → check email.
+  3. If you switch to the v2.0 backend (AzureADOAuth2V2), also request the email (and profile) scopes.
