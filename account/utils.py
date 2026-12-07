@@ -3,6 +3,8 @@
 import hashlib
 from functools import wraps
 
+from .conf import config
+
 NEXT_SESSION_KEY = "account_next"
 
 
@@ -16,10 +18,12 @@ def save_session_next(request, value=None):
         if param != "":
             request.session[NEXT_SESSION_KEY] = request.GET.get("next").split("://")[-1]
         elif old_next == "":
-            request.session[NEXT_SESSION_KEY] = "/"
+            request.session[NEXT_SESSION_KEY] = config.DEFAULT_NEXT_URL
 
 
-def pop_session_next(request, default="/"):
+def pop_session_next(request, default=None):
+    if default is None:
+        default = config.DEFAULT_NEXT_URL
     return request.session.pop(NEXT_SESSION_KEY, default)
 
 

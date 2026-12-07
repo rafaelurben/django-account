@@ -8,6 +8,7 @@ SETTINGS_KEY = "ACCOUNT_CONFIG"
 class Config:
     APPLICATION_HEADER = _("Account management")
     APPLICATION_NAME = _("this webapp")
+    DEFAULT_NEXT_URL = "/"
 
     PASSKEY_RELATED_ORIGINS: list[str] = []
 
@@ -37,6 +38,7 @@ class Config:
     _OPTIONAL_SETTINGS = [
         "APPLICATION_HEADER",
         "APPLICATION_NAME",
+        "DEFAULT_NEXT_URL",
         "HELP_SUPPORT_OPTIONS",
         "PASSKEY_RELATED_ORIGINS",
         "MULTIDOMAIN_MAINDOMAIN_EXT_ACCOUNT_BASE_URL",
