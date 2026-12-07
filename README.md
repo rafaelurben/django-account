@@ -69,6 +69,7 @@ AUTHENTICATION_BACKENDS = (
 
 ACCOUNT_CONFIG = {
     'APPLICATION_NAME': 'My super cool example app',
+    'DEFAULT_NEXT_URL': '/',
     'HELP_SUPPORT_OPTIONS': [('E-Mail', 'mailto:help@example.com'),
                              ('Help center', 'https://example.com/help')],
     'PASSKEY_RELATED_ORIGINS': [
