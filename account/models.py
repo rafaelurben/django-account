@@ -7,6 +7,8 @@ from django.utils import timezone
 
 # Create your models here.
 
+MULTIDOMAIN_AUTH_FLOW_MAX_AGE_SECONDS = 120
+
 
 class MultiDomainAuthFlow(models.Model):
     class Status(models.TextChoices):
@@ -71,12 +73,16 @@ class MultiDomainAuthFlow(models.Model):
         null=True, blank=True, help_text="Timestamp when the login was completed on the alt domain."
     )
 
-    def is_recently_created(self, max_age_seconds: int = 120) -> bool:
+    def is_recently_created(
+        self, max_age_seconds: int = MULTIDOMAIN_AUTH_FLOW_MAX_AGE_SECONDS
+    ) -> bool:
         if self.status != self.Status.CREATED or self.timestamp_created is None:
             return False
         return (timezone.now() - self.timestamp_created).total_seconds() <= max_age_seconds
 
-    def is_recently_confirmed(self, max_age_seconds: int = 120) -> bool:
+    def is_recently_confirmed(
+        self, max_age_seconds: int = MULTIDOMAIN_AUTH_FLOW_MAX_AGE_SECONDS
+    ) -> bool:
         if self.status != self.Status.CONFIRMED or self.timestamp_answered is None:
             return False
         return (timezone.now() - self.timestamp_answered).total_seconds() <= max_age_seconds
