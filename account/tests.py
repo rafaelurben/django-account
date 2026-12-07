@@ -1,4 +1,5 @@
 from datetime import timedelta
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -8,6 +9,7 @@ from django.utils import timezone
 
 from account.backends import MicrosoftOAuth2
 from account.models import MultiDomainAuthFlow
+from account.utils import NEXT_SESSION_KEY, pop_session_next, save_session_next
 
 
 class MicrosoftOAuth2Tests(TestCase):
@@ -61,3 +63,19 @@ class ClearAccountMultidomainFlowsTests(DjangoTestCase):
         self.assertTrue(MultiDomainAuthFlow.objects.filter(uid=recent_created.uid).exists())
         self.assertFalse(MultiDomainAuthFlow.objects.filter(uid=expired_confirmed.uid).exists())
         self.assertTrue(MultiDomainAuthFlow.objects.filter(uid=recent_confirmed.uid).exists())
+
+
+class SessionNextTests(TestCase):
+    @patch("account.utils.config.DEFAULT_NEXT_URL", "https://example.com/")
+    def test_save_session_next_uses_configured_default(self):
+        request = SimpleNamespace(session={}, GET={})
+
+        save_session_next(request)
+
+        self.assertEqual(request.session[NEXT_SESSION_KEY], "https://example.com/")
+
+    @patch("account.utils.config.DEFAULT_NEXT_URL", "https://example.com/")
+    def test_pop_session_next_uses_configured_default(self):
+        request = SimpleNamespace(session={})
+        self.assertEqual(pop_session_next(request), "https://example.com/")
+        self.assertEqual(pop_session_next(request), "https://example.com/")
